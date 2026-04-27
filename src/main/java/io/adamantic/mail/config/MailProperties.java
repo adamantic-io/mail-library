@@ -17,14 +17,18 @@ public class MailProperties {
     private String provider;
 
     /**
-     * Config Mailgun (only if provider=mailgun)
+     * Classpath base path for local HTML templates (e.g. "templates/mail").
+     * When set, templates are rendered locally instead of using provider-side templates.
+     * Required for provider=smtp.
      */
+    private String templateBasePath;
+
     @Valid
     private Mailgun mailgun;
 
-    /**
-     * Config Fake (only if provider=fake)
-     */
+    @Valid
+    private Smtp smtp;
+
     @Valid
     private Fake fake = new Fake();
 
@@ -36,6 +40,12 @@ public class MailProperties {
         private String from;
         private String supportUrl;
         private Duration timeout = Duration.ofSeconds(30);
+    }
+
+    @Data
+    public static class Smtp {
+        @NotBlank
+        private String from;
     }
 
     @Data
