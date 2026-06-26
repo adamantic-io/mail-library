@@ -28,7 +28,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
     <dependency>
         <groupId>com.github.adamantic-io</groupId>
         <artifactId>mail-library</artifactId>
-        <version>v0.1.0</version>
+        <version>v1.0.1</version>
     </dependency>
 </dependencies>
 ```
@@ -207,8 +207,12 @@ MAIL_PROVIDER=fake
 JitPack builds automatically when a version is requested. To publish a new version:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+# 1. Bump version in pom.xml, build.sh, and README.md
+# 2. Commit and tag
+git add pom.xml build.sh README.md
+git commit -m "chore: bump version to vX.Y.Z"
+git tag vX.Y.Z
+git push origin master --tags
 ```
 
 ## Requirements
